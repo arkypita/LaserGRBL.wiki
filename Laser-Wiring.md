@@ -16,11 +16,11 @@ It is very difficult to completely cover all the possible existing hardware conf
 
 To get the most from your laser you should have a laser driver board with TTL/PWM control pin. TTL and PWM are used as a synonym to indicate a technique with which the laser power is modulated to obtain different levels of engraving. If your laser driver does not allow PWM modulation please go to the "[Work without PWM](https://github.com/arkypita/LaserGRBL/wiki/_new#work-without-pwm)" section of this document.
 
-PWM work by switching the laser ON and OFF at high frequency (1KHz). The connection between **GRBL control board** and **laser driver** should look like this.
+The connection between **GRBL control board** and **laser driver** should look like this.
 
 ![wiring](https://user-images.githubusercontent.com/8782035/51603999-b26b7980-1f0b-11e9-8462-0125a69cc857.png)
 
-A common GND between control board and driver is required. When PWM pin is 5v (logic level 1) the laser should turn ON, when PWM pin is 0v (logic level 0) the laser should be OFF. That's all.
+A common GND between control board and driver is required. When PWM pin is 5v (logic level 1) the laser should turn ON at full power, when PWM pin is 0v (logic level 0) the laser should be OFF. Different laser power levels are obtained by switching the laser ON and OFF at high frequency (1KHz) with different duty-cycles. That's all.
 
 If you want to test your driver PWM ability you can detach the wire from control board side and connect the pwm pin to +5V and GND of control board. Laser should turn ON and OFF respectively.
 
