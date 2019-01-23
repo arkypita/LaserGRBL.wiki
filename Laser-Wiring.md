@@ -37,6 +37,14 @@ When you import an image and use "line2line engraving" you can specify what rang
 
 ![image](https://user-images.githubusercontent.com/8782035/51606991-bbf8df80-1f13-11e9-942a-a39768b12f5d.png)
 
+### What version of GRBL?
+
+The real job is done by a very powerful software called "grbl" that run inside your control board.
+You can't see it because it have not an interface, but it is the one that actually move your motors and drive your laser.
+
+Since GRBL is born for usage with CNC milling machine since v0.9 it have some issues that made it not so suitable for use with laser engraver. For example with CNC spindle when you change PWM power you need some time before the spindle reach the required RPM speed, so GRBL add some delay after each power change. As because laser react immediately to power changes this is not good for laser engraving.
+
+GRBL developer does a lot of job in v1.1 to enable a new "[laser mode](https://github.com/gnea/grbl/wiki/Grbl-v1.1-Laser-Mode)" that made GRBL more usable with laser, so best result are obtained with GRBL v1.1 and laser mode enabled.
 
 ### Work without PWM
 
